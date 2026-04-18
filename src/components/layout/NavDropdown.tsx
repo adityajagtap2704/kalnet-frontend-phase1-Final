@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { motion, AnimatePresence, cubicBezier } from "framer-motion";
+import { motion, AnimatePresence, cubicBezier, Variants } from "framer-motion";
 import { NavLink } from "@/types";
 import { cn } from "@/lib/utils";
 
@@ -82,12 +82,12 @@ const dropdownVariants = {
   },
 };
 
-const itemVariants = {
+const itemVariants: Variants = {
   hidden: { opacity: 0, y: 6 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.04, duration: 0.2, ease: "easeOut" },
+    transition: { delay: i * 0.04, duration: 0.2, ease: cubicBezier(0.25, 0.1, 0.25, 1) },
   }),
 };
 
